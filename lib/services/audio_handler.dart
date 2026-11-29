@@ -66,6 +66,20 @@ class VideoPlayerServiceHandler extends BaseAudioHandler with SeekHandler {
     // await player.seekTo(position);
   }
 
+  /// 蓝牙/耳机「下一曲」：走播放页自己的下一个逻辑（分P、播放全部、合集、自动连播）
+  @override
+  Future<void> skipToNext() async {
+    // ignore: unused_result
+    CommonIntroController.active?.nextPlay();
+  }
+
+  /// 蓝牙/耳机「上一曲」
+  @override
+  Future<void> skipToPrevious() async {
+    // ignore: unused_result
+    CommonIntroController.active?.prevPlay();
+  }
+
   void setMediaItem(MediaItem newMediaItem) {
     if (!enableBackgroundPlay) return;
     // if (kDebugMode) {
@@ -104,6 +118,7 @@ class VideoPlayerServiceHandler extends BaseAudioHandler with SeekHandler {
             ? AudioProcessingState.buffering
             : processingState,
         controls: [
+          MediaControl.skipToPrevious,
           if (!isLive)
             MediaControl.rewind.copyWith(
               androidIcon: 'drawable/ic_baseline_replay_10_24',
@@ -113,6 +128,7 @@ class VideoPlayerServiceHandler extends BaseAudioHandler with SeekHandler {
             MediaControl.fastForward.copyWith(
               androidIcon: 'drawable/ic_baseline_forward_10_24',
             ),
+          MediaControl.skipToNext,
         ],
         playing: playing,
         systemActions: const {
