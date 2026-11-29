@@ -142,6 +142,11 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
     PlPlayerController.setPlayCallBack(playCallBack);
     videoDetailController = Get.put(VideoDetailController(), tag: heroTag);
 
+    // 把当前播放页控制器登记为全局，供后台/媒体键调用
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      CommonIntroController.active = introController;
+    });
+
     if (videoDetailController.showReply) {
       _videoReplyController = Get.put(
         VideoReplyController(
@@ -345,6 +350,9 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
 
   @override
   void dispose() {
+    if (identical(CommonIntroController.active, introController)) {
+      CommonIntroController.active = null;
+    }
     plPlayerController
       ?..removeStatusLister(playerListener)
       ..removePositionListener(positionListener);

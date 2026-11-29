@@ -26,6 +26,9 @@ import 'package:get/get.dart';
 
 abstract class CommonIntroController extends GetxController
     with GetSingleTickerProviderStateMixin, TripleMixin, FavMixin {
+  /// 当前播放页的控制器；后台播放/媒体键通过它切上一个/下一个
+  static CommonIntroController? active;
+
   late final String heroTag;
   late String bvid;
 
